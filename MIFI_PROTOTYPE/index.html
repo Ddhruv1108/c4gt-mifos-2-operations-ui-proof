@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mifos - Payment Hub Integration</title>
+  
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5; color: #1a1a1a; line-height: 1.5;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+.container { max-width: 900px; margin: 0 auto; padding: 16px; flex: 1; }
+.header { 
+  background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.header h1 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.header .issue { color: #666; font-size: 13px; }
+.footer { 
+  background: #fff; padding: 16px; border-radius: 8px; margin-top: 16px;
+  font-size: 12px; color: #666; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.footer h3 { font-size: 13px; margin-bottom: 8px; }
+.proof-boundary { 
+  background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; 
+  padding: 12px; margin: 12px 0; font-size: 13px;
+}
+.proof-boundary strong { color: #856404; }
+.next-upgrade { 
+  background: #e7f3ff; border: 1px solid #4da6ff; border-radius: 4px; 
+  padding: 12px; margin: 12px 0; font-size: 13px;
+}
+.next-upgrade strong { color: #0052cc; }
+.evidence-strip { 
+  background: #f8f9fa; border-radius: 4px; padding: 12px; margin: 12px 0;
+}
+.evidence-strip h3 { font-size: 13px; margin-bottom: 8px; }
+.evidence-strip ul { list-style: none; padding: 0; }
+.evidence-strip li { 
+  display: inline-block; background: #e9ecef; border-radius: 3px; 
+  padding: 4px 8px; margin: 0 4px 4px 0; font-size: 12px;
+}
+.btn { 
+  display: inline-block; padding: 6px 12px; border-radius: 4px; 
+  font-size: 13px; cursor: pointer; border: none;
+}
+.btn-primary { background: #0066cc; color: #fff; }
+.btn-secondary { background: #e9ecef; color: #333; }
+@media (max-width: 600px) { .container { padding: 8px; } }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Mifos - Payment Hub Integration</h1>
+      <div class="issue">Issue #2</div>
+    </header>
+    
+    <div style="display:flex;gap:16px;">
+      <aside style="width:180px;background:#fff;border-radius:8px;padding:16px;height:fit-content;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;">Navigation</div>
+        <div style="font-size:13px;padding:8px 0;border-bottom:1px solid #eee;">Dashboard</div>
+        <div style="font-size:13px;padding:8px 0;border-bottom:1px solid #eee;color:#0066cc;">Transactions</div>
+        <div style="font-size:13px;padding:8px 0;border-bottom:1px solid #eee;">Vouchers</div>
+        <div style="font-size:13px;padding:8px 0;">Reports</div>
+        <div style="margin-top:24px;font-size:12px;">
+          <div style="font-weight:600;margin-bottom:8px;">Role</div>
+          <select style="width:100%;padding:6px;border-radius:4px;border:1px solid #ddd;">
+            <option>Operations</option>
+            <option>Auditor</option>
+            <option>Admin</option>
+          </select>
+        </div>
+      </aside>
+      <main style="flex:1;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+          <div style="background:#fff;border-radius:8px;padding:16px;">
+            <div style="font-size:12px;color:#666;">Total Today</div>
+            <div style="font-size:24px;font-weight:600;">1,247</div>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:16px;">
+            <div style="font-size:12px;color:#666;">Success Rate</div>
+            <div style="font-size:24px;font-weight:600;color:#28a745;">94.2%</div>
+          </div>
+          <div style="background:#fff;border-radius:8px;padding:16px;">
+            <div style="font-size:12px;color:#666;">Failures</div>
+            <div style="font-size:24px;font-weight:600;color:#dc3545;">73</div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:8px;padding:16px;">
+          <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Failed Transactions</div>
+          <table style="width:100%;font-size:13px;border-collapse:collapse;">
+            <thead>
+              <tr style="border-bottom:1px solid #eee;"><th style="text-align:left;padding:8px 0;">ID</th><th style="text-align:left;">Error</th><th style="text-align:left;">Amount</th><th style="text-align:left;">Time</th></tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 0;">TX-8821</td><td style="color:#dc3545;">Insufficient balance</td><td>₹5,000</td><td>10:23</td></tr>
+              <tr><td style="padding:8px 0;">TX-8820</td><td style="color:#dc3545;">Invalid account</td><td>₹12,500</td><td>10:19</td></tr>
+              <tr><td style="padding:8px 0;">TX-8815</td><td style="color:#dc3545;">Timeout</td><td>₹3,200</td><td>09:58</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  
+    <div class="proof-boundary">
+      <strong>Proof boundary:</strong> local React shell/RBAC proof, not live Keycloak or PH-EE backend.
+    </div>
+    <div class="next-upgrade">
+      <strong>Next upgrade:</strong> Add real Keycloak OIDC flow, connect to sandbox PH-EE
+    </div>
+    <div class="evidence-strip">
+      <h3>Evidence tied to this proof</h3>
+      <ul><li>Keycloak mock</li><li>payment service stub</li><li>RBAC rules</li></ul>
+    </div>
+  </div>
+  <footer class="footer">
+    <h3>Proof boundary reminder</h3>
+    <p>This prototype demonstrates UI concepts and local proof. It does not represent a working upstream implementation unless explicitly proven elsewhere.</p>
+    <p style="margin-top:8px;color:#999;font-size:11px;">Generated 2026-05-08</p>
+  </footer>
+</body>
+</html>
