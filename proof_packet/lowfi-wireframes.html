@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mifos Low-Fi Wireframes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; }
+    .frame { width: 1200px; margin: 24px auto; background: #fff; border: 2px solid #222; padding: 16px; }
+    .title { font-weight: 700; margin-bottom: 10px; }
+    .row { display: flex; gap: 12px; }
+    .box { border: 2px solid #333; padding: 10px; min-height: 120px; flex: 1; background: #fafafa; }
+    .side { width: 220px; }
+  </style>
+</head>
+<body>
+  <section id="wf-shell" class="frame"><div class="title">WF1 Shell + Role Nav</div><div class="row"><div class="box side">Nav: Dashboard/Tx/Vouchers/Reports</div><div class="box">Topbar + Role badge + Module toggles</div></div></section>
+  <section id="wf-tx" class="frame"><div class="title">WF2 Transactions + Failed Filter</div><div class="box">Filter bar + table + detail panel</div></section>
+  <section id="wf-fail" class="frame"><div class="title">WF3 Failure Dashboard</div><div class="row"><div class="box">Failure cards</div><div class="box">Trend chart area</div></div></section>
+  <section id="wf-voucher" class="frame"><div class="title">WF4 Voucher Import Status</div><div class="box">Import queue + failed rows + batch status</div></section>
+  <section id="wf-modules" class="frame"><div class="title">WF5 Module Settings</div><div class="box">GovStack/DFSP module enable-disable matrix</div></section>
+</body>
+</html>

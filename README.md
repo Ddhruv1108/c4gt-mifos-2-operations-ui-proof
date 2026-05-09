@@ -1,24 +1,31 @@
 # Mifos #2 - Operations UI
 
-**C4GT 2026 Proof Repository**
-
-## Issue
-Operations dashboard for loan lifecycle
+C4GT 2026 reviewer proof packet.
 
 ## What This Proof Shows
-React shell + RBAC contract only - no backend integration
 
-## What's Not Proven
-- No upstream PRs merged
-- No production deployment
-- No real user data
-- No backend integration
+- runnable React shell proof
+- RBAC Playwright tests and role-navigation matrix
+- workflow inventory, route map, API/RBAC contracts
+- operations UI architecture and workflow screenshots
 
-## Files
-- `MIFI_PROTOTYPE/` - Interactive prototype
-- `screenshots/` - Visual evidence
-- `EVIDENCE/` - Additional proof artifacts
+## What This Proof Does Not Claim
 
----
+- no live Keycloak integration
+- no live PH-EE backend integration
+- no upstream PR
 
-*This is a proof-of-concept for C4GT 2026 application. Not for production use.*
+## Files To Inspect
+
+- `proof_packet/runnable-react-shell/`
+- `proof_packet/rbac-contract.md`
+- `proof_packet/api-contract.md`
+- `proof_packet/screenshots/`
+
+## Next Upgrade
+
+Name the smallest upstreamable module and add a Keycloak role-claim schema.
+
+## Boundary
+
+This repo is application proof, not production code. Claims are limited to the artifacts listed above.
